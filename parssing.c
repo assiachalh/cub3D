@@ -1,1 +1,0 @@
-// jama3 koulchy hena kanparssiw

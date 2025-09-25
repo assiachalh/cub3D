@@ -1,4 +1,4 @@
-#include "cub3d.h"
+#include "../cub3d.h"
 
 void error_exit(char *msg)
 {
@@ -7,3 +7,4 @@ void error_exit(char *msg)
         printf("%s\n", msg);
     exit(1);
 }
+//comlete

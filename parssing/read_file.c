@@ -1,7 +1,5 @@
 // 1-- kan9rwa b get_next_line line by line
-#include "cub3d.h"
-#include <string.h>
-
+#include "../cub3d.h"
 // check extension
 int check_extension_cub(char *filename)
 {
@@ -20,14 +18,12 @@ int check_and_open_file(int argc, char **argv)
     int fd;
 
     if (argc != 2)
-        error_exit("Usage: ./cub3D map.cub");
-
+        error_exit("usage: ./cub3D map.cub");
     if (!check_extension_cub(argv[1]))
-        error_exit("File must have .cub extension");
-
+        error_exit("file must have .cub extension");
     fd = open(argv[1], O_RDONLY);
     if (fd < 0)
-        error_exit("Cannot open file");
-
+        error_exit("not open file");
     return (fd);
 }
+//complete

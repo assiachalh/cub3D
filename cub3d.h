@@ -1,10 +1,12 @@
 #ifndef CUB3D_H
-#define CUB3D_h
+#define CUB3D_H
 
 #include <unistd.h>
 #include <stdio.h>
 #include <fcntl.h>
 #include <stdlib.h>
+#include "get_next_line/get_next_line.h"
+#include "libft/libft.h"
 
 typedef struct s_cub
 {
@@ -20,7 +22,7 @@ typedef struct s_cub
     int ceiling_R;
     int ceiling_G;
     int ceiling_B;
-    //position
+    //player info
     int player_dir;
     int player_x;
     int player_y;
@@ -33,15 +35,40 @@ typedef struct s_cub
     int found_floor;
     int found_ceiling;
     int start_map;
+    //map
+    char **map;
+    int map_height;
+    int map_width;
 }t_cub;
 
 //read_file
 int check_extension_cub(char *filename);
 int check_and_open_file(int argc, char **argv);
 
-//utils
-size_t	ft_strlen(const char *s);
-int ft_strcmp(char *s1, char *s2);
+//error
+void error_exit(char *msg);
+
+//helper
+int is_empty_line(char *line);
+void initialize_cub(t_cub *cub);
+void check_colors_textures(t_cub *cub);
+void free_textures(char **ptr);
+void    free_split(char **arr);
+
+//parse colors
+int parse_colors(t_cub *cub, char *line);
+int validate_rgb(int r, int g, int b);
+//parse textures
+int validate_texture_path(char *path);
+int parse_texture(t_cub *cub, char *line);
+//map
+void parse_and_validate_map(t_cub *cub, char **lines, int start_index);
+void check_map_closed(t_cub *cub);
+int is_valid_map_char(char c);
+void find_player(t_cub *cub);
+void free_map(char **map);
+void free_all_lines(char **lines);
+
 
 
 #endif
