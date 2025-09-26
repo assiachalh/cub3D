@@ -37,6 +37,6 @@ void parse_and_validate_map(t_cub *cub, char **lines, int start_index)
     }
     cub->map[map_index] = NULL;
     find_player_position(cub);
-    validate_map_closed(cub);
+    check_map_closed(cub);
 }
 //complete

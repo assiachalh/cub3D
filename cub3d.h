@@ -65,7 +65,7 @@ int parse_texture(t_cub *cub, char *line);
 void parse_and_validate_map(t_cub *cub, char **lines, int start_index);
 void check_map_closed(t_cub *cub);
 int is_valid_map_char(char c);
-void find_player(t_cub *cub);
+void find_player_position(t_cub *cub);
 void free_map(char **map);
 void free_all_lines(char **lines);
 

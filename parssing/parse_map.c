@@ -9,7 +9,7 @@ int is_valid_map_char(char c)
     return (0);
 }
 
-void find_player(t_cub *cub)
+void find_player_position(t_cub *cub)
 {
     int i;
     int j;
@@ -50,7 +50,6 @@ void check_map_closed(t_cub *cub)
     char down;
     char left;
     char right;
-    char c;
 
     h = cub->map_height;
     w = cub->map_width;
