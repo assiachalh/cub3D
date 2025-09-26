@@ -7,6 +7,8 @@
 #include <stdlib.h>
 #include "get_next_line/get_next_line.h"
 #include "libft/libft.h"
+#include <string.h>
+#include <ctype.h>
 
 typedef struct s_cub
 {

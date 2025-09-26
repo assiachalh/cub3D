@@ -1,6 +1,5 @@
 
-
-F 220,,,,,,100,,,,,,,0
+F 220,100,0\nF 220,100,0
 C 255,255,255                    
 
 
@@ -22,10 +21,23 @@ C 255,255,255
 
 
 
+➜  cub3d git:(main) ✗ ./cub3D maps/map.cub
+Error
+Invalid line or incomplete texture/color configuration
+➜  cub3d git:(main) ✗ 
 
+"    F 220,100,0       "   hadi khasha tkoucn correct
 
+❌ "F 220,100,0 extra" -> "Invalid color format - must be R,G,B"
+❌ "F 220,100,0\nF 220,100,0" -> "Duplicate floor color"  
 
-
+➜  cub3d git:(main) ✗ ./cub3D maps/map.cub
+Error
+RGB values must be valid positive numbers   -> hadi khasha tkoun Invalid color format - must be R,G,B
+➜  cub3d git:(main) ✗ ./cub3D maps/map.cub  -> hadi khasha tkoun 
+Error
+Invalid color format - must be R,G,B  ->Duplicate floor color   
+➜  cub3d git:(main) ✗   
 
 
 
