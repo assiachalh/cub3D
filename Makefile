@@ -14,7 +14,7 @@ SRCS    = \
           ./get_next_line/get_next_line.c \
 		  parssing/parse_map.c \
 		  parssing/validate_map.c \
-		  parssing/free.c \
+		  parssing/free.c
 
 OBJS    = $(SRCS:.c=.o)
 
