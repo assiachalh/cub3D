@@ -29,8 +29,10 @@ int main(int argc, char **argv)
     while (i < lines_count)
     {
         if (is_empty_line(all_lines[i]))
+        {
+            i++;
             continue;
-
+        }
         if (parse_texture(&cub, all_lines[i]))
             printf("Parsed texture: %s\n", all_lines[i]);
         else if ((all_lines[i][0] == 'F' || all_lines[i][0] == 'C') &&

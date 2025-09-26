@@ -2,13 +2,11 @@
 
 void parse_and_validate_map(t_cub *cub, char **lines, int start_index)
 {
-    int i;
-    int map_lines;
-    int map_index;
-   
-    i = start_index;
-    map_lines = 0;
-    map_index = 0;
+    int i = start_index;
+    int map_lines = 0;
+    int map_index = 0;
+    int k;
+
     while (lines[i])
     {
         if (!is_empty_line(lines[i]))
@@ -36,6 +34,16 @@ void parse_and_validate_map(t_cub *cub, char **lines, int start_index)
         i++;
     }
     cub->map[map_index] = NULL;
+    cub->map_height = map_index;
+    cub->map_width = 0;
+    k = 0;
+    while (k < cub->map_height)
+    {
+        int len = ft_strlen(cub->map[k]);
+        if (len > cub->map_width)
+            cub->map_width = len;
+        k++;
+    }
     find_player_position(cub);
     check_map_closed(cub);
 }

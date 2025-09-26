@@ -1,122 +1,87 @@
 // 4 parse color
 #include "../cub3d.h"
 
-int validate_rgb(int r, int g, int b)
+
+int	validate_rgb(int r, int g, int b)
 {
-    return (r >= 0 && r <= 255 && g >= 0 
-    && g <= 255 && b >= 0 && b <= 255);
+	return (r >= 0 && r <= 255 && g >= 0 && g <= 255 && b >= 0 && b <= 255);
 }
 
-int is_valid_number_string(char *str)
+int	is_valid_number_string(char *str)
 {
-    if (!str || !*str)
-        return (0);
-    while (*str)
-    {
-        if (*str < '0' || *str > '9')
-            return (0);
-        str++;
-    }
-    return (1);
+	int i = 0;
+
+	if (!str || !str[0])
+		return (0);
+	while (str[i])
+	{
+		if (str[i] < '0' || str[i] > '9')
+			return (0);
+		i++;
+	}
+	return (1);
 }
 
 int parse_colors(t_cub *cub, char *line)
 {
+    char **parts;
+    char **rgb;
     char *trim_line;
-    char **rgb_parts;
     int r, g, b;
-    char identifier;
-    char *color_str;
-    int i;
-    int comma_count;
 
-    if (!line || !*line)
-        error_exit("Empty color line");
+    if (!line)
+        return (0);
     trim_line = ft_strtrim(line, " \n\t");
-    if (!trim_line || !*trim_line)
-    {
-        if (trim_line) free(trim_line);
-        error_exit("Empty color line after trim");
-    }
-    identifier = trim_line[0];
-    if (identifier != 'F' && identifier != 'C')
-    {
-        free(trim_line);
-        error_exit("Invalid color identifier (must be F or C)");
-    }
-    color_str = ft_strtrim(trim_line + 1, " \t");
+    if (!trim_line)
+        return (0);
+    parts = ft_split(trim_line, ' ');
     free(trim_line);
-    if (!color_str || !*color_str)
+    if (!parts || !parts[0] || !parts[1] || parts[2] != NULL)
     {
-        if (color_str) free(color_str);
-        error_exit("Empty color values");
+        free_split(parts);
+        return (0);
     }
-    i = 0;
-    while (color_str[i])
+    if (ft_strlen(parts[0]) != 1 || (parts[0][0] != 'F' && parts[0][0] != 'C'))
     {
-        if (color_str[i] != ',' && color_str[i] != ' ' && 
-            (color_str[i] < '0' || color_str[i] > '9'))
-        {
-            free(color_str);
-            error_exit("Invalid color format - must be R,G,B");
-        }
-        i++;
+        free_split(parts);
+        return (0);
     }
-    comma_count = 0;
-    i = 0;
-    while (color_str[i])
+    rgb = ft_split(parts[1], ',');
+    if (!rgb || !rgb[0] || !rgb[1] || !rgb[2] || rgb[3] != NULL)
     {
-        if (color_str[i] == ',')
-            comma_count++;
-        i++;
-    }
-    if (comma_count != 2)
-    {
-        free(color_str);
+        free_split(parts);
+        free_split(rgb);
         error_exit("Invalid color format - must be R,G,B");
     }
-    rgb_parts = ft_split(color_str, ',');
-    free(color_str);
-    if (!rgb_parts)
-        error_exit("Memory allocation failed");
-    i = 0;
-    while (rgb_parts[i])
+    if (rgb[0][0] == '\0' || rgb[1][0] == '\0' || rgb[2][0] == '\0')
     {
-        char *trimmed = ft_strtrim(rgb_parts[i], " \t");
-        free(rgb_parts[i]);
-        rgb_parts[i] = trimmed;
-        i++;
-    }
-    i = 0;
-    while (rgb_parts[i]) i++;
-    if (i != 3)
-    {
-        free_split(rgb_parts);
+        free_split(parts);
+        free_split(rgb);
         error_exit("Invalid color format - must be R,G,B");
     }
-    i = 0;
-    while (i < 3)
+    if (!is_valid_number_string(rgb[0]) ||
+        !is_valid_number_string(rgb[1]) ||
+        !is_valid_number_string(rgb[2]))
     {
-        if (!rgb_parts[i] || !*rgb_parts[i] || !is_valid_number_string(rgb_parts[i]))
-        {
-            free_split(rgb_parts);
-            error_exit("RGB values must be valid positive numbers");
-        }
-        i++;
+        free_split(parts);
+        free_split(rgb);
+        error_exit("RGB values must be valid positive numbers");
     }
-    r = ft_atoi(rgb_parts[0]);
-    g = ft_atoi(rgb_parts[1]);
-    b = ft_atoi(rgb_parts[2]);
+    r = ft_atoi(rgb[0]);
+    g = ft_atoi(rgb[1]);
+    b = ft_atoi(rgb[2]);
     if (!validate_rgb(r, g, b))
     {
-        free_split(rgb_parts);
+        free_split(parts);
+        free_split(rgb);
         error_exit("RGB values must be between 0-255");
     }
-    if (identifier == 'F')
+    if (parts[0][0] == 'F')
     {
         if (cub->found_floor)
         {
-            free_split(rgb_parts);
+            free_split(parts);
+            free_split(rgb);
             error_exit("Duplicate floor color");
         }
         cub->floor_R = r;
@@ -124,11 +89,12 @@ int parse_colors(t_cub *cub, char *line)
         cub->floor_B = b;
         cub->found_floor = 1;
     }
-    else
+    else if (parts[0][0] == 'C')
     {
         if (cub->found_ceiling)
         {
-            free_split(rgb_parts);
+            free_split(parts);
+            free_split(rgb);
             error_exit("Duplicate ceiling color");
         }
         cub->ceiling_R = r;
@@ -136,7 +102,8 @@ int parse_colors(t_cub *cub, char *line)
         cub->ceiling_B = b;
         cub->found_ceiling = 1;
     }
-    free_split(rgb_parts);
+    free_split(parts);
+    free_split(rgb);
     return (1);
 }
-//complete
+// complete

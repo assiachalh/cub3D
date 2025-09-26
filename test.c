@@ -1,13 +1,12 @@
-/* ************************************************************************** */
-/*                           TEST CASES VALIDATION                          */
-/* ************************************************************************** */
 
 /*
 VALID CASES (should pass):
 ✅ "F 220,100,0"       -> floor_R=220, floor_G=100, floor_B=0
 ✅ "C 225,30,0"        -> ceiling_R=225, ceiling_G=30, ceiling_B=0
-✅ " F 0,255,128 "     -> trimmed and parsed correctly
+✅ " F 0,255,128 "     -> trimmed and parsed correctly---
 ✅ "F 0,0,0"           -> min values
+✅ "F 0,     0,0"           -> min values-------
+✅ "F              0,0,0"           -> min values-------
 ✅ "C 255,255,255"     -> max values
 
 INVALID CASES (should give errors):
@@ -15,15 +14,14 @@ INVALID CASES (should give errors):
 ❌ "C 300,20,10"       -> "RGB values must be between 0-255"  
 ❌ "F -1,100,0"        -> "RGB values must be valid positive numbers"
 ❌ "C 220,100,0,50"    -> "Invalid color format - must be R,G,B"
-❌ "F 200,,,,,4,3"     -> "RGB values must be valid positive numbers"
+❌ "F 200,,,,,4,3"     -> "RGB values must be valid positive numbers"-------
 ❌ "F 220,abc,0"       -> "RGB values must be valid positive numbers"
+❌ "F 220,a0,0"       -> "RGB values must be valid positive numbers"
 ❌ "F 220 100 0"       -> returns 0 (not parsed as color)
 ❌ "FF 220,100,0"      -> returns 0 (invalid identifier)
 ❌ "F 220,100,0 extra" -> "Invalid color format - must be R,G,B"
 ❌ "F 220,100,0\nF 220,100,0" -> "Duplicate floor color"
 */
-
-
 
 
 
