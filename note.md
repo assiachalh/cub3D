@@ -41,6 +41,7 @@ SO ./not_existing_file.xpm     (path makaynch)
 -khasso  player tkoun ando postion wahda
 -khass map tkoun kamla masdouda b 1
 - makhsch 0 hedaha mn jami3 jawanib space
+-mkahsch tkoun line khawi bin  line deyal map
 -example correct
 111111
 100001
@@ -62,6 +63,10 @@ SO ./not_existing_file.xpm     (path makaynch)
 100201   (error 2 mamnou3 kankhdmo b 0 or 2)
 111111
 
+111111
+
+1000N1
+111111
 
 
 

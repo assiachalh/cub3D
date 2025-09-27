@@ -28,8 +28,6 @@ int parse_texture(t_cub *cub, char *line)
         if (trim_line) free(trim_line);
         return (0);
     }
-    
-    // North texture
     if (ft_strncmp(trim_line, "NO ", 3) == 0)
     {
         if (cub->found_north)
@@ -55,8 +53,6 @@ int parse_texture(t_cub *cub, char *line)
         free(trim_line);
         return (1);
     }
-    
-    // South texture
     else if (ft_strncmp(trim_line, "SO ", 3) == 0)
     {
         if (cub->found_south)
@@ -82,8 +78,6 @@ int parse_texture(t_cub *cub, char *line)
         free(trim_line);
         return (1);
     }
-    
-    // West texture
     else if (ft_strncmp(trim_line, "WE ", 3) == 0)
     {
         if (cub->found_west)
@@ -109,8 +103,6 @@ int parse_texture(t_cub *cub, char *line)
         free(trim_line);
         return (1);
     }
-    
-    // East texture
     else if (ft_strncmp(trim_line, "EA ", 3) == 0)
     {
         if (cub->found_east)
