@@ -20,10 +20,16 @@ int parse_texture(t_cub *cub, char *line)
     char *trim_line;
     
     if (!line)
-        return (0);   
-    trim_line = ft_strtrim(line, " \n\t");
-    if (!trim_line)
         return (0);
+        
+    trim_line = ft_strtrim(line, " \n\t");
+    if (!trim_line || ft_strlen(trim_line) < 3)
+    {
+        if (trim_line) free(trim_line);
+        return (0);
+    }
+    
+    // North texture
     if (ft_strncmp(trim_line, "NO ", 3) == 0)
     {
         if (cub->found_north)
@@ -35,9 +41,8 @@ int parse_texture(t_cub *cub, char *line)
         if (!path || ft_strlen(path) == 0)
         {
             free(trim_line);
-            if (path)
-                free(path);
-            error_exit("Empty texture path");
+            if (path) free(path);
+            error_exit("Empty North texture path");
         }
         if (!validate_texture_path(path))
         {
@@ -47,7 +52,11 @@ int parse_texture(t_cub *cub, char *line)
         }
         cub->tex_north = path;
         cub->found_north = 1;
+        free(trim_line);
+        return (1);
     }
+    
+    // South texture
     else if (ft_strncmp(trim_line, "SO ", 3) == 0)
     {
         if (cub->found_south)
@@ -59,9 +68,8 @@ int parse_texture(t_cub *cub, char *line)
         if (!path || ft_strlen(path) == 0)
         {
             free(trim_line);
-            if (path)
-                free(path);
-            error_exit("Empty texture path");
+            if (path) free(path);
+            error_exit("Empty South texture path");
         }
         if (!validate_texture_path(path))
         {
@@ -71,7 +79,11 @@ int parse_texture(t_cub *cub, char *line)
         }
         cub->tex_south = path;
         cub->found_south = 1;
+        free(trim_line);
+        return (1);
     }
+    
+    // West texture
     else if (ft_strncmp(trim_line, "WE ", 3) == 0)
     {
         if (cub->found_west)
@@ -83,9 +95,8 @@ int parse_texture(t_cub *cub, char *line)
         if (!path || ft_strlen(path) == 0)
         {
             free(trim_line);
-            if (path)
-                free(path);
-            error_exit("Empty texture path");
+            if (path) free(path);
+            error_exit("Empty West texture path");
         }
         if (!validate_texture_path(path))
         {
@@ -95,7 +106,11 @@ int parse_texture(t_cub *cub, char *line)
         }
         cub->tex_west = path;
         cub->found_west = 1;
+        free(trim_line);
+        return (1);
     }
+    
+    // East texture
     else if (ft_strncmp(trim_line, "EA ", 3) == 0)
     {
         if (cub->found_east)
@@ -107,9 +122,8 @@ int parse_texture(t_cub *cub, char *line)
         if (!path || ft_strlen(path) == 0)
         {
             free(trim_line);
-            if (path)
-                free(path);
-            error_exit("Empty texture path");
+            if (path) free(path);
+            error_exit("Empty East texture path");
         }
         if (!validate_texture_path(path))
         {
@@ -119,13 +133,11 @@ int parse_texture(t_cub *cub, char *line)
         }
         cub->tex_east = path;
         cub->found_east = 1;
-    }
-    else
-    {
         free(trim_line);
-        return (0);
+        return (1);
     }
+    
     free(trim_line);
-    return (1);
+    return (0);
 }
 //complete

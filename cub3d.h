@@ -60,6 +60,7 @@ void    free_split(char **arr);
 //parse colors
 int parse_colors(t_cub *cub, char *line);
 int validate_rgb(int r, int g, int b);
+int is_color_line(char *line);
 //parse textures
 int validate_texture_path(char *path);
 int parse_texture(t_cub *cub, char *line);

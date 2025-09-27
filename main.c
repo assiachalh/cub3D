@@ -34,23 +34,34 @@ int main(int argc, char **argv)
             continue;
         }
         if (parse_texture(&cub, all_lines[i]))
-            printf("Parsed texture: %s\n", all_lines[i]);
-        else if ((all_lines[i][0] == 'F' || all_lines[i][0] == 'C') &&
-                 parse_colors(&cub, all_lines[i]))
-            printf("Parsed color: %s\n", all_lines[i]);
+        {
+            printf("Parsed texture: %s", all_lines[i]);
+            i++;
+            continue;
+        }
+        if (is_color_line(all_lines[i]))
+        {
+            if (parse_colors(&cub, all_lines[i]))
+            {
+                printf("Parsed color: %s", all_lines[i]);
+                i++;
+                continue;
+            }
+        }
+        if (cub.found_north && cub.found_south && cub.found_east && 
+            cub.found_west && cub.found_floor && cub.found_ceiling)
+        {
+            map_start_index = i;
+            break;
+        }
         else
         {
-            if (cub.found_north && cub.found_south &&
-                cub.found_east && cub.found_west &&
-                cub.found_floor && cub.found_ceiling)
-            {
-                map_start_index = i;
-                break;
-            }
-            else
-                error_exit("Invalid line or incomplete texture/color configuration");
+            printf("\n\n\nInvalid line: %s", all_lines[i]);
+            printf("Missing textures/colors. Found: N:%d S:%d E:%d W:%d F:%d C:%d\n",
+                   cub.found_north, cub.found_south, cub.found_east, 
+                   cub.found_west, cub.found_floor, cub.found_ceiling);
+            error_exit("Invalid line or incomplete texture/color configuration");
         }
-        i++;
     }
     check_colors_textures(&cub);
     if (map_start_index != -1)
